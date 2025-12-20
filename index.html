@@ -4,205 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juntul Shop</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
 <style>
-body{
-  margin:0;
-  font-family:Arial, Helvetica, sans-serif;
-  background:linear-gradient(to bottom,#0077be,#00c6ff);
-  color:#fff;
-}
-
-/* ===== WELCOME ===== */
-#welcome{
-  position:fixed;
-  inset:0;
-  background:radial-gradient(circle,#001f3f,#000814);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:9999;
-  animation:hide 1s ease forwards;
-  animation-delay:3s;
-}
-@keyframes hide{to{opacity:0;visibility:hidden;}}
-.welcome-box{text-align:center;animation:pulse 1.5s ease-in-out infinite alternate;}
-@keyframes pulse{from{transform:scale(1);}to{transform:scale(1.08);}}
-.welcome-logo{width:150px;filter:drop-shadow(0 0 20px #00eaff);margin-bottom:15px;}
-
-/* ===== HEADER ===== */
-header{
-  text-align:center;
-  padding:25px;
-  background:rgba(0,0,0,0.35);
-}
-.logo{
-  width:180px;
-  margin-bottom:10px;
-  filter:drop-shadow(0 0 10px #00eaff) drop-shadow(0 0 25px #00bfff);
-  animation:float 3s ease-in-out infinite;
-}
-@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);}}
-
-/* ===== CONTENT ===== */
-.container{padding:20px;}
-.menu{
-  background:rgba(255,255,255,0.15);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:20px;
-  box-shadow:0 6px 15px rgba(0,0,0,0.4);
-  animation:fadeUp .8s ease;
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
-.menu h2{text-align:center;background:rgba(0,0,0,0.35);padding:10px;border-radius:10px;}
-.menu h2 i{color:#00eaff;}
-.menu ul{list-style:none;padding:0;}
-.menu ul li{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.4);}
-
-/* ===== BUTTON ===== */
-.order-btn{
-  display:block;
-  margin-top:15px;
-  text-align:center;
-  background:linear-gradient(45deg,#00eaff,#00ffcc);
-  color:#003344;
-  padding:12px;
-  border-radius:30px;
-  font-weight:bold;
-  text-decoration:none;
-}
-.order-btn:active{animation:shake .4s;}
-@keyframes shake{0%{transform:translateX(0);}25%{transform:translateX(-5px);}50%{transform:translateX(5px);}75%{transform:translateX(-5px);}100%{transform:translateX(0);}}
-
-/* ===== FOOTER ===== */
-footer{text-align:center;padding:20px;background:rgba(0,0,0,0.45);}
+body{margin:0;font-family:Arial;background:#0b0f14;color:#fff}
+header{text-align:center;padding:15px;background:#000}
+header img{width:90px}
+header h1{color:#00ff99;margin:5px 0}
+nav{display:flex;overflow-x:auto;background:#111}
+nav button{flex:1;padding:12px;background:#111;color:#fff;border:none}
+nav button.active{background:#00ff99;color:#000}
+.section{display:none;padding:15px}
+.section.active{display:block}
+.card{background:#161b22;padding:12px;margin-bottom:10px;border-radius:6px}
+.price{color:#00ff99;font-weight:bold}
+.order{width:100%;padding:10px;background:#00ff99;border:none;margin-top:8px}
+footer{text-align:center;background:#000;padding:12px;color:#aaa}
 </style>
 </head>
-
 <body>
 
-<!-- WELCOME -->
-<div id="welcome">
-  <div class="welcome-box">
-    <img src="logo.png" class="welcome-logo">
-    <div>👋 Hai Juragan</div>
-    <div>Selamat Datang di</div>
-    <b style="color:#00eaff;">JUNTUL SHOP</b>
-  </div>
-</div>
-
 <header>
-  <img src="logo.png" class="logo">
-  <h1><i class="fa-solid fa-cart-shopping"></i> JUNTUL SHOP</h1>
-  <p><i class="fa-solid fa-shield-halved"></i> Aman • Murah • Terpercaya</p>
+<img src="logo.png">
+<h1>JUNTUL SHOP</h1>
+<small>Gaming & Sosmed Service</small>
 </header>
 
-<div class="container">
+<nav>
+<button class="active" onclick="show('redfinger')">Redfinger</button>
+<button onclick="show('batu')">Batu</button>
+<button onclick="show('coin')">Coin</button>
+<button onclick="show('fish')">Joki Fish</button>
+<button onclick="show('sosmed')">Sosmed</button>
+</nav>
 
-<!-- REDFINGER -->
-<div class="menu">
-<h2><i class="fa-solid fa-mobile-screen"></i> Buy Redfinger</h2>
-<ul>
-<li>1 Minggu — 25K</li>
-<li>1 Bulan — 68K</li>
-<li>Joki War Server — 1K</li>
-<li>Tutor Pasang Full — 1K</li>
-</ul>
-<a class="order-btn" onclick="order('Redfinger')"><i class="fa-brands fa-whatsapp"></i> ORDER</a>
+<div id="redfinger" class="section active">
+<div class="card">Buy Code Redfinger<br>1 Minggu <b>25K</b><br>1 Bulan <b>68K</b></div>
+<div class="card">Joki War Server Redfinger<br><b>1K / war</b></div>
+<div class="card">Tutor Pasang Redfinger<br><b>1K</b></div>
+<button class="order" onclick="order('Redfinger')">ORDER VIA WA</button>
 </div>
 
-<!-- BATU -->
-<div class="menu">
-<h2><i class="fa-solid fa-gem"></i> Buy Batu</h2>
-<ul>
-<li>1K — 9 Batu</li>
-<li>2K — 18 Batu</li>
-<li>3K — 27 Batu</li>
-<li>4K — 36 Batu</li>
-<li>5K — 45 Batu</li>
-</ul>
-<a class="order-btn" onclick="order('Batu')"><i class="fa-brands fa-whatsapp"></i> ORDER</a>
+<div id="batu" class="section">
+<div class="card">1K = 9 Batu<br>2K = 18 Batu<br>3K = 27 Batu<br>4K = 36 Batu<br>5K = 45 Batu</div>
+<button class="order" onclick="order('Batu')">ORDER VIA WA</button>
 </div>
 
-<!-- COIN -->
-<div class="menu">
-<h2><i class="fa-solid fa-coins"></i> Buy Coin</h2>
-<ul>
-<li>1M — 6K</li>
-<li>2M — 12K</li>
-<li>3M — 18K</li>
-<li>4M — 24K</li>
-<li>5M — 30K</li>
-<li>6M — 36K</li>
-<li>7M — 42K</li>
-<li>8M — 48K</li>
-<li>9M — 54K</li>
-<li>10M — 60K</li>
-</ul>
-<a class="order-btn" onclick="order('Coin')"><i class="fa-brands fa-whatsapp"></i> ORDER</a>
+<div id="coin" class="section">
+<div class="card">1M = 6K<br>2M = 12K<br>3M = 18K<br>4M = 24K<br>5M = 30K<br>6M = 36K<br>7M = 42K<br>8M = 48K<br>9M = 54K<br>10M = 60K</div>
+<button class="order" onclick="order('Coin')">ORDER VIA WA</button>
 </div>
 
-<!-- FISH IT -->
-<div class="menu">
-<h2><i class="fa-solid fa-fish"></i> Joki Fish It</h2>
-<ul>
-<li>1 Hari — 5K</li>
-<li>2 Hari — 10K</li>
-<li>3 Hari — 15K</li>
-<li>4 Hari — 20K</li>
-<li>5 Hari — 25K</li>
-<li>6 Hari — 30K</li>
-</ul>
-<a class="order-btn" onclick="order('Fish It')"><i class="fa-brands fa-whatsapp"></i> ORDER</a>
+<div id="fish" class="section">
+<div class="card">Joki Fish It<br>1–6 Jam (5K – 30K)</div>
+<button class="order" onclick="order('Joki Fish')">ORDER VIA WA</button>
 </div>
 
-<!-- SOSMED -->
-<div class="menu">
-<h2><i class="fa-solid fa-thumbs-up"></i> Sosmed Harga Keren</h2>
-<ul>
-<li><b>Followers TikTok & Instagram</b></li>
-<li>100 — 4K | 200 — 6K | 300 — 8K | 400 — 10K</li>
-<li>500 — 12K | 600 — 14K | 700 — 16K | 800 — 18K</li>
-<li>900 — 20K | 1000 — 22K</li>
-<br>
-<li><b>Views</b></li>
-<li>Instagram 10K — 2K | 50K — 6K</li>
-<li>TikTok 10K — 3K | 50K — 12K</li>
-<br>
-<li><b>Likes</b></li>
-<li>300 — 2K | 1.000 — 4K | 2.000 — 6K</li>
-<br>
-<li><b>Favorit TikTok</b></li>
-<li>300 — 3K | 1.000 — 4K | 2.000 — 6K</li>
-<br>
-<li><b>Paket Murah</b></li>
-<li>100 Like + 1.000 Views + 100 Favorit — 3K</li>
-<br>
-<li><b>Paket FYP Super Value</b></li>
-<li>50 Followers + 1.000 Likes + 100 Favorit + 20.000 Views — 12K</li>
-<br>
-<li style="color:#00ffcc;"><b>GARANSI 1000% UANG KEMBALI!</b></li>
-</ul>
-<a class="order-btn" onclick="order('Sosmed')"><i class="fa-brands fa-whatsapp"></i> ORDER</a>
-</div>
-
+<div id="sosmed" class="section">
+<div class="card">Followers, Likes, Views TikTok & IG<br><b>GARANSI 1000%</b></div>
+<button class="order" onclick="order('Sosmed')">ORDER VIA WA</button>
 </div>
 
 <footer>
-<p><i class="fa-brands fa-whatsapp"></i> WhatsApp Order</p>
-<b>0896-7618-0322</b>
+Order via WhatsApp<br>
+<b>089676180322</b>
 </footer>
 
 <script>
-function order(menu){
-  setTimeout(()=>{
-    window.location.href="https://wa.me/6289676180322?text=Hai+juragan,+saya+mau+order+"+menu+"+di+Juntul+Shop";
-  },400);
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'))
+document.getElementById(id).classList.add('active')
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
+event.target.classList.add('active')
+}
+function order(item){
+window.open('https://wa.me/6289676180322?text=Halo%20Juntul%20Shop,%20saya%20ingin%20order%20'+item)
 }
 </script>
-
 </body>
 </html>
